@@ -1,0 +1,13 @@
+# Build products
+*.o
+cpp/depend-*
+cpp/mediabox
+*.class
+
+# Generated documentation
+cpp/doc/
+
+# OS / IDE
+.DS_Store
+*.creator.user
+.vscode/
