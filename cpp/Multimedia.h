@@ -9,15 +9,17 @@
  *
  * A Multimedia object holds what every kind of media has in common:
  * a name and the path to its file on disk. Specific media types
- * (photos, videos, films, ...) will be defined as subclasses.
+ * (photos, videos, films, ...) are defined as subclasses.
+ *
+ * This class is abstract: it cannot be instantiated, only its subclasses can.
  *
  * The attributes are private (encapsulation): they can only be read
  * or changed through the getters and setters.
  *
  * Example:
  * @code
- * Multimedia* m = new Multimedia("holidays", "/home/me/holidays.jpg");
- * m->display(std::cout) << std::endl;   // prints the name and the path
+ * Multimedia* m = new Photo("holidays", "/home/me/holidays.jpg", 48.7, 2.2);
+ * m->display(std::cout) << std::endl;   // prints the photo's attributes
  * m->setName("summer");
  * delete m;
  * @endcode
@@ -45,7 +47,9 @@ class Multimedia {
      * @brief Destroys the object.
      *
      * Nothing to free here: the std::string attributes release
-     * their own memory automatically.
+     * their own memory automatically. The destructor is virtual so that
+     * deleting a subclass object through a Multimedia* also calls the
+     * subclass destructor.
      */
     virtual ~Multimedia() {}
 
@@ -81,12 +85,19 @@ class Multimedia {
      * (std::cout), to a file (std::ofstream) or to a string
      * (std::stringstream).
      *
-     * @param stream the output stream to write to
+     * @param os the output stream to write to
      * @return the same stream, so that calls can be chained, e.g.
      *         @code m->display(std::cout) << std::endl; @endcode
      */
     virtual std::ostream& display(std::ostream &os) const;
 
+    /**
+     * @brief Plays the object (shows the photo, plays the video, ...).
+     *
+     * Pure virtual method: each type of media needs a different program,
+     * so there is no implementation here and every concrete subclass
+     * must provide its own. This makes Multimedia an abstract class.
+     */
     virtual void play() const = 0;
 };
 
