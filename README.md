@@ -16,7 +16,7 @@ Downloaded the provided `Makefile` and `main.cpp`; set `PROG = mediabox`.
 ### Step 2 – Base class
 Class `Multimedia` (`Multimedia.h` / `Multimedia.cpp`) with two attributes
 (`name`, `path`), two constructors, destructor, getters/setters
-and a `const` display method `print(std::ostream&)` that returns the stream.
+and a `const` display method `display(std::ostream&)` that returns the stream.
 
 ### Step 3 – Test program
 `main.cpp` creates several `Multimedia` objects with `new`, displays them,

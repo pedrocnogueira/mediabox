@@ -17,7 +17,7 @@
  * Example:
  * @code
  * Multimedia* m = new Multimedia("holidays", "/home/me/holidays.jpg");
- * m->print(std::cout) << std::endl;   // prints the name and the path
+ * m->display(std::cout) << std::endl;   // prints the name and the path
  * m->setName("summer");
  * delete m;
  * @endcode
@@ -47,7 +47,7 @@ class Multimedia {
      * Nothing to free here: the std::string attributes release
      * their own memory automatically.
      */
-    ~Multimedia() {}
+    virtual ~Multimedia() {}
 
     /**
      * @brief Returns the name of the object.
@@ -83,9 +83,11 @@ class Multimedia {
      *
      * @param stream the output stream to write to
      * @return the same stream, so that calls can be chained, e.g.
-     *         @code m->print(std::cout) << std::endl; @endcode
+     *         @code m->display(std::cout) << std::endl; @endcode
      */
-    std::ostream& print(std::ostream &stream) const;
+    virtual std::ostream& display(std::ostream &os) const;
+
+    virtual void play() const = 0;
 };
 
 #endif
