@@ -1,46 +1,105 @@
-# INF224 – C++ / Java Swing labs
+# Mediabox
 
-Author: Pedro Nogueira
+Mediabox is the software for a multimedia set-top box: a device that stores a
+collection of photos, videos and films, and plays them on request.
 
-## Organization
+The project has two parts that work together:
 
-- `cpp/`   – C++ part (multimedia set-top box). Build and run with `make run`.
-  Generate the documentation with `doxygen` (output in `cpp/doc/html/index.html`).
-- `swing/` – Java Swing part (remote control). Build and run with `make run`.
+- **The set-top box, in C++**, manages the collection. It keeps the details of
+  each file, such as a photo's location or a video's duration, and opens it in
+  the right external program. It will also run as a server that receives
+  commands over the network.
+- **The remote control, in Java Swing**, will be a graphical client that connects
+  to the set-top box to search the collection, show details and play media.
 
-## C++ part
+Building it step by step is a way to practise object-oriented programming in
+both languages: inheritance, polymorphism, memory management, the standard
+library, client/server communication, serialization and error handling.
 
-### Step 1 – Getting started
-Downloaded the provided `Makefile` and `main.cpp`; set `PROG = mediabox`.
+> **Course project:** Mediabox is based on the practical work (*TP*) of
+> **INF224 – Programming Paradigms** at **Télécom Paris**, designed by
+> Eric Lecolinet. The [project brief](https://perso.telecom-paristech.fr/elc/cpp/TP-C++.html)
+> (in French) describes each step.
 
-### Step 2 – Base class
-Class `Multimedia` (`Multimedia.h` / `Multimedia.cpp`) with two attributes
-(`name`, `path`), two constructors, destructor, getters/setters
-and a `const` display method `display(std::ostream&)` that returns the stream.
+> **Status:** work in progress. The media classes are working; groups, films,
+> the server and the remote control are still to come (see the [roadmap](#roadmap)).
 
-### Step 3 – Test program
-`main.cpp` creates several `Multimedia` objects with `new`, displays them,
-modifies them through the setters, and frees them with `delete`.
-The header is documented with Doxygen comments.
+## Getting started
 
-### Step 4 – Photos and videos
-Two subclasses of `Multimedia`, implemented entirely in their headers (so there
-is nothing to add to `SOURCES`): `Photo` (latitude and longitude) and `Video`
-(duration). Each one overrides `display()`, which calls the parent version and
-then adds its own attributes, and `play()`, which launches an external program
-with `system()`.
+You need `make` and a C++11 compiler (`g++` or `clang++`).
 
-- **What is this kind of method called and how is it declared?**
-  It is a *pure virtual* method (called an *abstract method* in Java). It is
-  declared in the base class with `virtual` and `= 0`, without an implementation:
-  `virtual void play() const = 0;`. Each concrete subclass must override it.
+```bash
+cd cpp
+make run
+```
 
-- **Why can the base class no longer be instantiated?**
-  Because a class with at least one pure virtual method is *abstract*. `Multimedia`
-  has no implementation of `play()`, so a plain `Multimedia` object would have a
-  method that cannot be executed; the compiler therefore rejects
-  `new Multimedia(...)`. Pointers and references of type `Multimedia` are still
-  allowed, and can refer to `Photo` or `Video` objects.
+This builds and runs a short demo that displays a sample photo and video, then
+opens them.
 
-## Java Swing part
-TODO
+Files are opened with the macOS `open` command. On Linux, switch to the
+commented-out `imagej` and `mpv` lines in `Photo.h` and `Video.h`.
+
+## Design
+
+`Multimedia` is an abstract base class, with one subclass per type of media:
+
+```mermaid
+classDiagram
+    Multimedia <|-- Photo
+    Multimedia <|-- Video
+    class Multimedia {
+        <<abstract>>
+        -string name
+        -string path
+        +display(ostream) ostream
+        +play()*
+    }
+    class Photo {
+        -double latitude
+        -double longitude
+    }
+    class Video {
+        -int duration
+    }
+```
+
+- `display()` writes an object's attributes to any output stream: the terminal,
+  a file or a string.
+- `play()` is pure virtual: each subclass opens its file with a suitable program.
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `cpp/` | The set-top box (C++) |
+| `cpp/media/` | Sample files used by the demo |
+| `LAB_REPORT.md` | Step-by-step notes and answers to the course questions |
+
+The Java Swing remote control will go in `swing/`.
+
+## Documentation
+
+The code is documented with [Doxygen](https://www.doxygen.nl):
+
+```bash
+cd cpp
+doxygen
+```
+
+Then open `cpp/doc/html/index.html`.
+
+## Roadmap
+
+- [x] Abstract media class, photos and videos
+- [ ] Films with chapters
+- [ ] Groups of media
+- [ ] Automatic memory management with smart pointers
+- [ ] Central manager to create, find and play media by name
+- [ ] TCP server to receive commands from a client
+- [ ] Saving and loading the collection
+- [ ] Java Swing remote control
+
+## Credits
+
+Made by Pedro Nogueira. The project brief and the original `Makefile` come from
+the INF224 course at Télécom Paris.
